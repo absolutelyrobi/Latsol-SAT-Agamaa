@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi SAT PAI Kelas 10</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in-up': 'fadeInUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+
+  <!-- ================= SCREEN: START ================= -->
+  <div id="screen-start" class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-3xl w-full bg-slate-800 p-8 md:p-12 rounded-2xl shadow-2xl text-center border border-slate-700 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+      
+      <div class="mb-6 flex justify-center">
+         <svg class="w-20 h-20 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+      </div>
+      
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">
+        Simulasi SAT PAI Kelas 10
+      </h1>
+      <h2 class="text-lg md:text-xl text-teal-300 font-semibold mb-6">
+        Materi: Zina, Kulliyat Al-Khamsah, Ghadab & Ghibah, Walisongo
+      </h2>
+      
+      <div class="bg-slate-700/50 rounded-xl p-6 mb-8 text-left max-w-xl mx-auto border border-slate-600">
+        <h3 class="font-bold text-white mb-3">📋 Instruksi Latihan HOTS:</h3>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300">
+          <li>Terdiri dari <strong>40 Soal Pilihan Ganda (Mengecoh)</strong> dan <strong>5 Soal Uraian</strong>.</li>
+          <li>Soal membutuhkan analisis mendalam (HOTS), bedakan dalil, tokoh, dan hukum dengan teliti.</li>
+          <li>Terdapat pembahasan otomatis setelah menjawab pilihan ganda.</li>
+          <li>Kerjakan dengan cermat untuk mengukur pemahaman konsep agama Islam yang hakiki.</li>
+        </ul>
+      </div>
+
+      <button onclick="startQuiz()" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg shadow-teal-500/30 transition transform hover:-translate-y-1">
+        Mulai Latihan Sekarang
+      </button>
+      
+      <p class="mt-8 text-xs text-slate-500">
+        Sumber: Bank Soal PAI Kurikulum Merdeka (Standar AKM & HOTS)
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: QUIZ ================= -->
+  <div id="screen-quiz" class="hidden min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Header & Progress -->
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <span id="quiz-category" class="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-900/30 px-3 py-1 rounded-full">
+            Kategori
+          </span>
+        </div>
+        <div id="quiz-progress-text" class="text-sm font-semibold text-slate-400">
+          Soal 1 / 40
+        </div>
+      </div>
+      <div class="w-full bg-slate-800 rounded-full h-2 mb-8 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl shadow-xl overflow-hidden mb-6">
+        
+        <!-- Stimulus Box (Hidden if empty) -->
+        <div id="quiz-stimulus-container" class="bg-slate-700/30 p-5 md:p-8 border-b border-slate-700 text-slate-300 hidden">
+          <div class="flex gap-3 mb-3 items-center">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <h3 class="font-semibold text-white">Kasus / Stimulus</h3>
+          </div>
+          <p id="quiz-stimulus" class="whitespace-pre-wrap leading-relaxed text-sm md:text-base font-serif italic"></p>
+        </div>
+
+        <!-- Question Box -->
+        <div class="p-5 md:p-8">
+          <h2 id="quiz-question" class="text-xl md:text-2xl font-semibold mb-6 leading-snug text-white">
+            Pertanyaan
+          </h2>
+
+          <!-- Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Options will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback & Next Button -->
+      <div id="quiz-feedback-container" class="hidden animate-fade-in-up">
+        <div id="quiz-feedback-box" class="p-6 rounded-2xl border mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div id="quiz-feedback-icon"></div>
+            <h3 id="quiz-feedback-title" class="font-bold text-lg"></h3>
+          </div>
+          <div class="pl-10">
+            <p id="quiz-feedback-text" class="opacity-90 leading-relaxed text-sm md:text-base"></p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pb-12">
+          <button onclick="handleNextQuestion()" id="quiz-next-btn" class="bg-teal-600 hover:bg-teal-500 text-white px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition">
+            Soal Berikutnya
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: RESULT ================= -->
+  <div id="screen-result" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-2xl w-full bg-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl text-center border border-slate-700">
+      
+      <h2 class="text-3xl font-bold mb-8 text-white">Latihan Selesai! 🎉</h2>
+      
+      <div class="relative w-48 h-48 mx-auto mb-8">
+        <svg class="w-full h-full" viewBox="0 0 36 36">
+          <path class="text-slate-700" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <path id="result-circle" class="text-teal-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="result-score" class="text-5xl font-black text-white">0</span>
+          <span class="text-sm text-slate-400 mt-1">dari 100</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-700/30 rounded-xl p-6 mb-8 border border-slate-600">
+        <p class="text-lg">
+          Kamu menjawab benar <strong id="result-correct" class="text-emerald-400 text-xl">0</strong> dari <strong id="result-total" class="text-teal-400 text-xl">40</strong> soal Pilihan Ganda.
+        </p>
+        <p id="result-message" class="mt-3 text-slate-400 italic">
+          Message
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="goToEssay()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition">
+          Lanjut ke Soal Uraian 📝
+        </button>
+        <button onclick="startQuiz()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition">
+          Ulangi Pilihan Ganda 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: ESSAY ================= -->
+  <div id="screen-essay" class="hidden min-h-screen py-10 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-2">Bagian B: Soal Uraian</h2>
+          <p class="text-slate-400">Kerjakan soal-soal berikut dengan cermat dan teliti.</p>
+        </div>
+        <button onclick="toggleEssayAnswers()" id="essay-toggle-btn" class="border border-teal-500 text-teal-400 hover:bg-teal-500/10 px-5 py-2 rounded-full font-medium transition self-start">
+          Lihat Kunci Jawaban
+        </button>
+      </div>
+
+      <div id="essay-container" class="space-y-6">
+        <!-- Essays will be injected here -->
+      </div>
+
+      <div class="mt-10 mb-20 text-center">
+        <button onclick="goHome()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Kembali ke Beranda Utama
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATA SOAL PILIHAN GANDA PAI (40 SOAL) ---
+    const questionsData = [
+      // ZINA & PERGAULAN BEBAS (1 - 10)
+      {
+        id: 1,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Q.S. Al-Isra’/17: 32 dan Q.S. An-Nur/24: 2)\nAyat pertama melarang manusia untuk mendekati perbuatan zina karena merupakan jalan yang buruk. Ayat kedua mengatur tentang sanksi hukum bagi pelaku zina (peziarah perempuan dan laki-laki).",
+        question: "Berdasarkan analisis kedua dalil tersebut, manakah pernyataan berikut yang menunjukkan hubungan sebab-akibat yang paling tepat secara syariat?",
+        options: [
+          { key: "A", text: "Q.S. An-Nur/24: 2 adalah pencegahan (preventif), sedangkan Q.S. Al-Isra’/17: 32 adalah penindakan (represif) bagi pelaku zina." },
+          { key: "B", text: "Q.S. Al-Isra’/17: 32 melarang mendekati zina agar terhindar dari sanksi tegas hukuman cambuk yang diatur dalam Q.S. An-Nur/24: 2." },
+          { key: "C", text: "Larangan zina dalam Al-Isra’ hanya berlaku bagi mereka yang sudah menikah (muhsan), sedangkan An-Nur untuk yang belum menikah." },
+          { key: "D", text: "Sanksi cambuk dalam Q.S. An-Nur/24: 2 hanya bisa dijatuhkan jika pelaku zina telah melanggar larangan mendekati zina dalam Al-Isra’." },
+          { key: "E", text: "Q.S. Al-Isra’/17: 32 dan Q.S. An-Nur/24: 2 sama-sama membahas tentang sanksi sosial bagi pelaku pergaulan bebas di tengah masyarakat." }
+        ],
+        correct: "B",
+        explanation: "Q.S. Al-Isra’/17: 32 adalah langkah preventif (larangan mendekati). Jika dilanggar hingga berzina, syariat menetapkan langkah represif berupa sanksi Q.S. An-Nur/24: 2 (cambuk). Opsi A terbalik. Opsi C, D, E salah secara ilmu fikih."
+      },
+      {
+        id: 2,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: H.R. Bukhari)\nRasulullah SAW memberikan peringatan keras terkait bahaya pergaulan bebas dan zina yang merusak tatanan sosial.",
+        question: "Dari kacamata maqashid asy-syariah, dampak paling utama dari pelanggaran hadis larangan zina ini mengancam prinsip dasar yang mana?",
+        options: [
+          { key: "A", text: "Mengancam Hifz An-Nafs karena masa depan pelaku hancur secara ekonomi dan sosial di masyarakat." },
+          { key: "B", text: "Mengancam Hifz Ad-Din karena pelaku secara otomatis keluar dari agama Islam akibat dosa besar." },
+          { key: "C", text: "Mengancam Hifz An-Nasl karena merusak kejelasan nasab dan kehormatan garis keturunan manusia." },
+          { key: "D", text: "Mengancam Hifz Al-‘Aql karena pelaku biasanya melakukan zina di bawah pengaruh minuman keras." },
+          { key: "E", text: "Mengancam Hifz Al-Mal karena biaya membesarkan anak di luar nikah membutuhkan harta yang besar." }
+        ],
+        correct: "C",
+        explanation: "Zina secara langsung mengancam keturunan dan kejelasan nasab. Dalam Al-Kulliyat Al-Khamsah, menjaga keturunan disebut Hifz An-Nasl. Opsi lain logis secara sosial, namun secara ilmu ushul fiqih, zina diklasifikasikan merusak Nasl."
+      },
+      {
+        id: 3,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Analisis Kebahasaan dan Istilah)\nSecara bahasa, zina berarti perbuatan keji. Secara istilah syariat, zina adalah hubungan seksual tanpa adanya ikatan pernikahan yang sah.",
+        question: "Jika seorang pemuda sering berduaan (khalwat) di tempat sepi dengan pacarnya tanpa melakukan hubungan seksual, status perbuatannya secara syariat adalah...",
+        options: [
+          { key: "A", text: "Termasuk zina muhsan karena dilakukan secara sadar dan sengaja di tempat yang tersembunyi." },
+          { key: "B", text: "Termasuk zina ghairu muhsan karena pelakunya belum terikat dalam pernikahan yang sah agama." },
+          { key: "C", text: "Dianggap sebagai zina secara istilah syariat karena sudah memenuhi syarat berduaan (khalwat)." },
+          { key: "D", text: "Bukan termasuk zina secara istilah syariat, namun termasuk pergaulan bebas yang dilarang agama." },
+          { key: "E", text: "Termasuk zina majazi (kiasan) yang sanksi hukumannya setara dengan hukuman Q.S. An-Nur/24: 2." }
+        ],
+        correct: "D",
+        explanation: "Berduaan (khalwat) adalah pintu masuk zina (pergaulan bebas) yang dilarang (walaa taqrabuz zina), tetapi belum memenuhi definisi zina secara istilah (hubungan badan). Hukumannya bukan rajam/cambuk, melainkan ta'zir."
+      },
+      {
+        id: 4,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Hukum Pidana Islam/Jinayat)\nSanksi bagi pelaku zina dibedakan menjadi dua berdasarkan status pernikahannya.",
+        question: "Berdasarkan syariat, perbedaan hukuman antara pelaku zina muhsan dan ghairu muhsan yang paling tepat adalah...",
+        options: [
+          { key: "A", text: "Muhsan dihukum rajam hingga mati, sedangkan ghairu muhsan dihukum cambuk 100 kali." },
+          { key: "B", text: "Muhsan dihukum cambuk 100 kali, sedangkan ghairu muhsan dihukum rajam hingga mati." },
+          { key: "C", text: "Muhsan diasingkan selama satu tahun, sedangkan ghairu muhsan dicambuk 100 kali." },
+          { key: "D", text: "Muhsan dikenakan denda berupa emas, sedangkan ghairu muhsan diasingkan selama setahun." },
+          { key: "E", text: "Muhsan dicambuk 80 kali di depan umum, sedangkan ghairu muhsan dicambuk 100 kali." }
+        ],
+        correct: "A",
+        explanation: "Zina Muhsan (sudah pernah menikah sah) dihukum rajam. Zina Ghairu Muhsan (belum pernah menikah) dihukum dera/cambuk 100 kali (Q.S. An-Nur:2) dan diasingkan setahun."
+      },
+      {
+        id: 5,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Kasus Remaja Modern)\nFahri selalu beranggapan bahwa 'pacaran islami' itu diperbolehkan asal saling mengingatkan salat dan tahajud.",
+        question: "Tanggapan yang paling tepat berdasarkan kaidah ushul fiqih 'Saddudz-Dzarai' (menutup pintu kerusakan) terhadap prinsip Fahri adalah...",
+        options: [
+          { key: "A", text: "Diperbolehkan karena tujuan utamanya adalah beribadah dan mendekatkan diri kepada Allah." },
+          { key: "B", text: "Dilarang karena pacaran adalah sarana yang mendekatkan pada zina, maka sarananya ikut diharamkan." },
+          { key: "C", text: "Diperbolehkan asalkan tidak dilakukan secara sembunyi-sembunyi agar terhindar dari fitnah masyarakat." },
+          { key: "D", text: "Dilarang karena hukum pacaran secara spesifik telah tertulis dan disebut dalam surat Al-Baqarah." },
+          { key: "E", text: "Dihukumi makruh (sebaiknya dihindari) karena belum tentu berakhir dengan pernikahan di masa depan." }
+        ],
+        correct: "B",
+        explanation: "Saddudz-Dzarai berarti menutup pintu/jalan menuju kerusakan. Karena pacaran sangat rawan berujung pada hal yang dilarang (khalwat/zina), maka jalan menuju ke sana (pacaran itu sendiri) diharamkan."
+      },
+      {
+        id: 6,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Q.S. Al-Isra’/17: 32)\n\"Dan janganlah kamu mendekati zina; sesungguhnya zina itu adalah suatu 'faahisyah' dan suatu jalan yang buruk.\"",
+        question: "Kata 'Faahisyah' dalam ayat tersebut mengandung penekanan makna bahwa perbuatan zina itu adalah...",
+        options: [
+          { key: "A", text: "Perbuatan yang merugikan orang lain secara finansial dan merusak tatanan perokonomian desa." },
+          { key: "B", text: "Perbuatan keji yang mendatangkan murka Allah dan merendahkan martabat pelakunya seperti binatang." },
+          { key: "C", text: "Perbuatan yang dimaafkan asalkan pelakunya tidak melakukan pembunuhan terhadap bayi yang dikandung." },
+          { key: "D", text: "Perbuatan dosa kecil jika dilakukan dengan suka sama suka tanpa adanya paksaan fisik." },
+          { key: "E", text: "Perbuatan masa jahiliyah yang tidak berlaku lagi hukumannya di era modern saat ini." }
+        ],
+        correct: "B",
+        explanation: "Faahisyah berarti perbuatan yang sangat keji, kotor, dan menjijikkan yang meruntuhkan martabat pelakunya ke derajat yang paling hina."
+      },
+      {
+        id: 7,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: H.R. Bukhari tentang Syarat Taubat)\nBanyak pelaku pergaulan bebas yang merasa putus asa atas dosa yang telah mereka perbuat di masa lalu.",
+        question: "Cara bertaubat (Taubatan Nasuha) dari perbuatan zina yang paling benar sesuai syariat adalah...",
+        options: [
+          { key: "A", text: "Menikahi pasangan zinanya segera, tanpa perlu menyesali perbuatan sebelumnya." },
+          { key: "B", text: "Bersedekah dengan sebagian besar hartanya untuk menghapus dosa-dosa zina masa lalunya." },
+          { key: "C", text: "Berhenti dari maksiat, menyesal sepenuh hati, dan bertekad kuat tidak akan mengulangi selamanya." },
+          { key: "D", text: "Menceritakan aibnya kepada ulama agar ulama tersebut memintakan ampunan kepadanya." },
+          { key: "E", text: "Mengganti nama aslinya agar nasib buruk akibat perbuatan zina tidak menimpanya di kemudian hari." }
+        ],
+        correct: "C",
+        explanation: "Syarat taubatan nasuha untuk dosa kepada Allah: (1) Berhenti/Meninggalkan maksiat, (2) Menyesal, (3) Bertekad tidak mengulangi. Menceritakan aib (opsi D) justru dilarang."
+      },
+      {
+        id: 8,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Aspek Medis & Sosial)\nPergaulan bebas tidak hanya dilarang dari sisi agama, tetapi memiliki dampak kehancuran multi-dimensi.",
+        question: "Dampak sosial dan medis yang secara empiris terbukti sebagai akibat dari pelanggaran Q.S. Al-Isra/17:32 adalah...",
+        options: [
+          { key: "A", text: "Meningkatnya penderita HIV/AIDS, aborsi ilegal, dan rusaknya keharmonisan institusi keluarga." },
+          { key: "B", text: "Terganggunya sistem pencernaan akibat konsumsi makanan haram di tempat hiburan malam." },
+          { key: "C", text: "Peningkatan drastis jumlah penduduk yang menyebabkan kepadatan di kota-kota besar." },
+          { key: "D", text: "Melemahnya nilai tukar uang (inflasi) karena banyaknya biaya untuk pengobatan penyakit." },
+          { key: "E", text: "Hilangnya hak waris bagi seluruh keturunan dari garis ayah pelaku zina tersebut." }
+        ],
+        correct: "A",
+        explanation: "Secara empiris/nyata, pergaulan bebas dan zina menyebabkan penyebaran Penyakit Menular Seksual (HIV/AIDS), aborsi ilegal, dan kehancuran institusi keluarga."
+      },
+      {
+        id: 9,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Ilmu Fikih - Menuduh Zina)\nMenuduh orang baik-baik berzina tanpa bisa mendatangkan 4 orang saksi mata yang adil adalah dosa besar.",
+        question: "Perbuatan menuduh zina tanpa bukti ini disebut dengan istilah apa dan apa sanksinya dalam Islam?",
+        options: [
+          { key: "A", text: "Ghibah, pelakunya harus meminta maaf secara terbuka." },
+          { key: "B", text: "Qazaf, pelakunya dicambuk 80 kali dan kesaksiannya ditolak selamanya." },
+          { key: "C", text: "Buhtan, pelakunya dipenjara hingga ia mau bertaubat kepada Allah." },
+          { key: "D", text: "Fahisyah, pelakunya dikenakan denda membayar mahar kepada pihak keluarga." },
+          { key: "E", text: "Li'an, pelakunya harus bercerai dari pasangannya secara otomatis." }
+        ],
+        correct: "B",
+        explanation: "Menuduh wanita/orang baik-baik berzina tanpa 4 saksi disebut Qazaf (Q.S. An-Nur:4), sanksinya cambuk 80 kali dan kesaksiannya tidak diterima."
+      },
+      {
+        id: 10,
+        category: "Zina & Pergaulan Bebas",
+        stimulus: "(Sumber: Syariat Berpakaian)\nSalah satu cara Islam melindungi kehormatan dan mencegah pergaulan bebas adalah dengan perintah menutup aurat.",
+        question: "Batasan aurat laki-laki dan perempuan menurut mayoritas ulama (Jumhur) yang tepat adalah...",
+        options: [
+          { key: "A", text: "Laki-laki: antara pusar hingga dada; Perempuan: seluruh tubuh tanpa terkecuali." },
+          { key: "B", text: "Laki-laki: antara pusar hingga lutut; Perempuan: seluruh tubuh kecuali wajah dan telapak tangan." },
+          { key: "C", text: "Laki-laki: dari dada hingga lutut; Perempuan: dari leher hingga mata kaki." },
+          { key: "D", text: "Laki-laki: seluruh tubuh; Perempuan: seluruh tubuh kecuali mata." },
+          { key: "E", text: "Laki-laki: antara pusar hingga lutut; Perempuan: seluruh tubuh kecuali telapak kaki dan rambut." }
+        ],
+        correct: "B",
+        explanation: "Batasan aurat standar: Laki-laki antara pusar hingga lutut. Perempuan seluruh tubuh kecuali wajah dan kedua telapak tangan."
+      },
+
+      // AL-KULLIYAT AL-KHAMSAH (11 - 20)
+      {
+        id: 11,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Q.S. Al-Baqarah/2: 217 & Q.S. Al-Maidah/5: 32)\nAmir seorang dokter bedah. Saat jadwal salat hampir habis, ada pasien kritis yang butuh operasi darurat.",
+        question: "Berdasarkan prinsip prioritas (Daruriyyat) Al-Kulliyat Al-Khamsah, tindakan yang benar adalah...",
+        options: [
+          { key: "A", text: "Mengutamakan salat fardu demi menjaga agama (Hifz Ad-Din), karena salat adalah tiang agama yang tak tergantikan." },
+          { key: "B", text: "Mengutamakan salat fardu demi menjaga jiwa spiritual (Hifz An-Nafs) Amir agar tidak masuk neraka." },
+          { key: "C", text: "Menyelamatkan pasien demi menjaga akal (Hifz Al-‘Aql), agar pasien tetap sadar dan tidak gila." },
+          { key: "D", text: "Menunda salat dan mengoperasi pasien demi menjaga harta (Hifz Al-Mal) karena dokter dibayar mahal." },
+          { key: "E", text: "Menyelamatkan pasien demi menjaga jiwa (Hifz An-Nafs), karena nyawa yang hilang tidak bisa dikembalikan, sedangkan salat bisa di-jamak/qadha karena uzur darurat." }
+        ],
+        correct: "E",
+        explanation: "Meski urutan idealnya Ad-Din baru An-Nafs, dalam kondisi uzur darurat medis di mana nyawa (An-Nafs) terancam hilang permanen, syariat memberi 'rukhsah' (keringanan) untuk menunda ibadah (Ad-Din)."
+      },
+      {
+        id: 12,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Q.S. Ali-Imran/3: 7 & Q.S. Al-Baqarah/2: 267)\nPerlindungan terhadap akal (Hifz Al-‘Aql) ditegakkan dengan mengharamkan khamar.",
+        question: "Jika dikaitkan dengan Hifz Al-Mal (Menjaga Harta), mengapa bekerja sebagai penjual khamar diharamkan?",
+        options: [
+          { key: "A", text: "Karena hasil jualan khamar adalah harta riba yang diancam dalam Islam." },
+          { key: "B", text: "Karena Hifz Al-‘Aql posisinya berada di bawah Hifz Al-Mal dalam urutan Al-Kulliyat Al-Khamsah." },
+          { key: "C", text: "Karena harta dari hasil maksiat tidak memenuhi syarat 'harta yang baik-baik' dan merusak keberkahan Hifz Al-Mal." },
+          { key: "D", text: "Karena memproduksi khamar membutuhkan modal besar sehingga berpotensi tabzir." },
+          { key: "E", text: "Karena uang hasil jualan khamar selalu dipakai untuk membiayai perbuatan zina." }
+        ],
+        correct: "C",
+        explanation: "Hifz Al-Mal mengharuskan harta didapat dari jalan yang halal. Menjual khamar berarti mendapatkan harta dari barang haram, sehingga merusak prinsip pelestarian harta yang tayyib (baik). (A) salah karena khamar bukan riba."
+      },
+      {
+        id: 13,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Fenomena Modern & Q.S. An-Nur/24: 32)\nBanyak pasangan modern memilih gaya hidup childfree (sengaja menolak anak permanen) karena alasan kebebasan.",
+        question: "Pandangan prinsip Hifz An-Nasl terhadap fenomena tersebut adalah...",
+        options: [
+          { key: "A", text: "Diperbolehkan karena menjaga finansial (Hifz Al-Mal) lebih penting daripada menambah keturunan." },
+          { key: "B", text: "Bertentangan, karena memutus secara sengaja fitrah dan tujuan pernikahan yaitu melestarikan keturunan." },
+          { key: "C", text: "Diperbolehkan sebagai wujud kebebasan akal (Hifz Al-‘Aql) dalam berkeluarga." },
+          { key: "D", text: "Bertentangan, karena pernikahan yang tidak langsung menghasilkan anak tidak sah secara hukum Islam." },
+          { key: "E", text: "Sejalan dengan syariat, asalkan pasangan tetap rajin ibadah (Hifz Ad-Din)." }
+        ],
+        correct: "B",
+        explanation: "Hifz An-Nasl (menjaga keturunan) bertujuan melestarikan eksistensi manusia. Menolak anak secara permanen tanpa uzur medis (childfree) bertentangan dengan Maqashid Syariah bagian Nasl."
+      },
+      {
+        id: 14,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Urutan Maqashid Syariah)\nPara ulama ushul fiqih seperti Imam Al-Ghazali merumuskan urutan skala prioritas dari lima prinsip dasar.",
+        question: "Urutan kelima prinsip dasar hukum Islam (Al-Kulliyat Al-Khamsah) dari yang paling tinggi ke rendah adalah...",
+        options: [
+          { key: "A", text: "Agama - Jiwa - Akal - Keturunan - Harta" },
+          { key: "B", text: "Jiwa - Agama - Akal - Harta - Keturunan" },
+          { key: "C", text: "Akal - Agama - Jiwa - Keturunan - Harta" },
+          { key: "D", text: "Agama - Akal - Jiwa - Keturunan - Harta" },
+          { key: "E", text: "Agama - Jiwa - Keturunan - Akal - Harta" }
+        ],
+        correct: "A",
+        explanation: "Urutan baku Maqashid Syariah (Al-Kulliyat Al-Khamsah): 1. Ad-Din (Agama), 2. An-Nafs (Jiwa), 3. Al-'Aql (Akal), 4. An-Nasl (Keturunan), 5. Al-Mal (Harta)."
+      },
+      {
+        id: 15,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Kasus Kehidupan Pelajar)\nAndi ditawari teman sekelasnya contekan jawaban saat Ujian Akhir, agar nilainya bagus dan bisa mendapat beasiswa.",
+        question: "Jika Andi menolak mencontek karena takut kepada Allah, tindakan Andi secara langsung sedang menerapkan prinsip...",
+        options: [
+          { key: "A", text: "Hifz An-Nafs dan Hifz An-Nasl" },
+          { key: "B", text: "Hifz Ad-Din dan Hifz Al-‘Aql" },
+          { key: "C", text: "Hifz Al-Mal dan Hifz An-Nasl" },
+          { key: "D", text: "Hifz An-Nafs dan Hifz Al-Mal" },
+          { key: "E", text: "Hifz An-Nasl dan Hifz Ad-Din" }
+        ],
+        correct: "B",
+        explanation: "Menolak curang karena Allah = menjaga Agama (Ad-Din). Belajar dengan jujur = menjaga kecerdasan dan muruah otak/Akal (Al-'Aql)."
+      },
+      {
+        id: 16,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Penerapan Syariat)\nIslam mensyariatkan hukuman qisas (hukuman setimpal) bagi pelaku pembunuhan berencana.",
+        question: "Penerapan hukum qisas dalam Islam secara fundamental bertujuan untuk melindungi pilar...",
+        options: [
+          { key: "A", text: "Hifz Ad-Din" },
+          { key: "B", text: "Hifz An-Nafs" },
+          { key: "C", text: "Hifz Al-‘Aql" },
+          { key: "D", text: "Hifz An-Nasl" },
+          { key: "E", text: "Hifz Al-Mal" }
+        ],
+        correct: "B",
+        explanation: "Qisas (hukuman nyawa dibayar nyawa) diberlakukan agar orang takut melakukan pembunuhan, sehingga nyawa umat manusia (Hifz An-Nafs) terjaga dari pertumpahan darah."
+      },
+      {
+        id: 17,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Q.S. Al-Baqarah/2: 217)\nAyat ini menyebutkan bahwa fitnah (syirik/memaksa orang murtad) itu lebih besar dosanya daripada pembunuhan.",
+        question: "Berdasarkan hierarki Al-Kulliyat Al-Khamsah, makna dari ayat ini menunjukkan bahwa...",
+        options: [
+          { key: "A", text: "Pelestarian Jiwa (An-Nafs) selalu harus dikorbankan demi Pelestarian Harta (Al-Mal)." },
+          { key: "B", text: "Kejahatan merusak Agama (Ad-Din) lebih fatal akibatnya daripada kejahatan menghilangkan Jiwa (An-Nafs)." },
+          { key: "C", text: "Kerusakan Akal (Al-'Aql) adalah pangkal dari segala jenis pembunuhan." },
+          { key: "D", text: "Sanksi murtad harus disamakan dengan sanksi berzina (An-Nasl)." },
+          { key: "E", text: "Jiwa (An-Nafs) menduduki peringkat pertama di atas segalanya." }
+        ],
+        correct: "B",
+        explanation: "Agama (Ad-Din) adalah prioritas tertinggi. Hilangnya agama seseorang (murtad/syirik) dipandang jauh lebih mengerikan secara eskatologis (akhirat) dibandingkan hilangnya nyawa fisik."
+      },
+      {
+        id: 18,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Hifz Al-Mal)\nIslam sangat melindungi hak milik pribadi. Namun Islam juga melarang penimbunan kekayaan berlebih dan mewajibkan zakat.",
+        question: "Mengapa syariat mengharuskan zakat dalam bingkai Hifz Al-Mal?",
+        options: [
+          { key: "A", text: "Agar harta cepat habis dan tidak menjadi beban hisab di akhirat kelak." },
+          { key: "B", text: "Untuk menurunkan derajat orang kaya agar setara secara mutlak dengan orang miskin." },
+          { key: "C", text: "Sebagai denda (kafarat) atas kesalahan berniaga selama satu tahun." },
+          { key: "D", text: "Agar harta terdistribusi secara adil (tidak beredar di kalangan kaya saja) dan menyucikan jiwa pemiliknya." },
+          { key: "E", text: "Untuk mendanai peperangan ekspansi Islam ke wilayah lain." }
+        ],
+        correct: "D",
+        explanation: "Tujuan Hifz Al-Mal melalui zakat adalah keadilan ekonomi (distribusi harta) dan fungsi menyucikan harta serta jiwa (Q.S. At-Taubah: 103)."
+      },
+      {
+        id: 19,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Analisis Konsep)\nAl-Kulliyat Al-Khamsah berfungsi untuk mewujudkan kemaslahatan di dunia dan akhirat.",
+        question: "Tingkatan kebutuhan hidup dalam syariat dibagi menjadi tiga. Kelima pilar ini termasuk dalam tingkatan yang paling vital (harus ada), yang disebut...",
+        options: [
+          { key: "A", text: "Tingkat Tahsiniyyat (Pelengkap)" },
+          { key: "B", text: "Tingkat Hajiyyat (Kebutuhan sekunder)" },
+          { key: "C", text: "Tingkat Daruriyyat (Primer/Mutlak)" },
+          { key: "D", text: "Tingkat Makruhat (Dihindari)" },
+          { key: "E", text: "Tingkat Mandubat (Dianjurkan)" }
+        ],
+        correct: "C",
+        explanation: "Al-Kulliyat Al-Khamsah masuk dalam kategori Daruriyyat (Primer), yang artinya kehidupan dunia-akhirat akan hancur lebur jika kelima hal ini tidak dilindungi."
+      },
+      {
+        id: 20,
+        category: "Al-Kulliyat Al-Khamsah",
+        stimulus: "(Sumber: Hifz Al-'Aql)\nMenjaga akal tidak hanya menghindari narkoba, tetapi juga hal abstrak/non-fisik.",
+        question: "Berikut ini yang merupakan upaya menjaga akal dari ancaman NON-FISIK adalah...",
+        options: [
+          { key: "A", text: "Memakai helm standar SNI saat mengendarai sepeda motor." },
+          { key: "B", text: "Menjauhi minuman keras oplosan yang merusak saraf otak." },
+          { key: "C", text: "Menyaring informasi dari media sosial dan tidak mempercayai hoaks (takhayul)." },
+          { key: "D", text: "Tidur 8 jam sehari agar otak bisa beristirahat maksimal." },
+          { key: "E", text: "Makan makanan yang mengandung omega-3 tinggi." }
+        ],
+        correct: "C",
+        explanation: "Hoaks, takhayul, dan ajaran sesat adalah perusak akal secara non-fisik (pemikiran). Opsi lain bersifat proteksi fisik atau nutrisi."
+      },
+
+      // GHADAB & GHIBAH (21 - 30)
+      {
+        id: 21,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Q.S. Al-A’raf/7: 200 dan Q.S. Al-Hujurat/49: 12)\nMeskipun ghadab dan ghibah sama-sama penyakit hati, pemicunya memiliki perbedaan struktural.",
+        question: "Berdasarkan dalil Al-Qur'an, perbedaan mendasar dari pemicu kedua sifat tercela ini adalah...",
+        options: [
+          { key: "A", text: "Ghibah dipicu oleh hasutan setan secara langsung, sedangkan ghadab dipicu oleh iri dengki (hasad)." },
+          { key: "B", text: "Ghadab berawal dari niat menjatuhkan harga diri orang, sedangkan ghibah berawal emosi sesaat." },
+          { key: "C", text: "Ghadab dipicu provokasi setan spontan (impulsif), sedangkan ghibah berakar dari prasangka buruk (suuzan) yang sistematis." },
+          { key: "D", text: "Ghadab berpotensi merusak Harta, sedangkan ghibah berpotensi merusak Akal." },
+          { key: "E", text: "Ghadab lebih sulit dihindari karena bersifat genetik, sedangkan ghibah adalah penyakit lisan belaka." }
+        ],
+        correct: "C",
+        explanation: "Q.S. Al-A'raf: 200 menyebut ghadab terkait gangguan setan spontan. Sedangkan ghibah dalam Q.S. Al-Hujurat: 12 didahului oleh suuzan dan tajassus (terstruktur)."
+      },
+      {
+        id: 22,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: H.R. Muslim)\n\"Bagaimana jika yang saya katakan (tentang keburukan saudara saya) itu benar-benar ada padanya?\"",
+        question: "Jawaban Rasulullah SAW yang mendefinisikan batas ghibah dan kebohongan (buhtan) adalah...",
+        options: [
+          { key: "A", text: "Jika hal itu benar ada padanya, maka itu kritik. Jika tidak, itu buhtan." },
+          { key: "B", text: "Jika hal itu benar ada padanya, engkau telah memfitnahnya. Jika tidak, engkau mengghibahnya." },
+          { key: "C", text: "Ghibah dan buhtan adalah hal yang sama di mata Allah." },
+          { key: "D", text: "Jika hal itu benar ada padanya, engkau telah mengghibahnya. Jika tidak ada, engkau telah memfitnahnya (buhtan)." },
+          { key: "E", text: "Jika hal itu benar, ia berdosa. Jika salah, engkau menanggung dosanya." }
+        ],
+        correct: "D",
+        explanation: "Membicarakan aib yang benar-benar nyata (fakta) di belakang orangnya = Ghibah. Membicarakan aib yang tidak nyata (hoaks) = Buhtan (Fitnah)."
+      },
+      {
+        id: 23,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Analisis Kasus)\nBudi sangat marah (ghadab) karena digunjingkan oleh Anto. Budi membalas dengan membongkar aib Anto di Facebook.",
+        question: "Analisis yang paling tepat terhadap perbuatan Budi menurut hukum Islam adalah...",
+        options: [
+          { key: "A", text: "Diperbolehkan karena Budi adalah korban ghibah yang membela diri." },
+          { key: "B", text: "Terjerumus pada dua dosa sekaligus: tidak mampu menahan amarah dan melakukan dosa ghibah baru." },
+          { key: "C", text: "Termasuk mencegah kemungkaran asalkan aib Anto yang ditulis Budi adalah fakta otentik." },
+          { key: "D", text: "Perbuatan tersebut bukan ghibah melainkan buhtan karena diunggah ke publik." },
+          { key: "E", text: "Penerapan Hifz An-Nafs untuk menjaga kesehatan mental Budi dari stres." }
+        ],
+        correct: "B",
+        explanation: "Budi tidak bisa menahan marah (kalah oleh ghadab) dan justru menyebar aib asli Anto di publik (ghibah balasan yang diharamkan). Balas dendam dengan maksiat dilarang."
+      },
+      {
+        id: 24,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: H.R. Abu Daud tentang Marah)\nIslam tidak hanya melarang marah, tetapi memberikan solusi konkrit (manajemen emosi) saat amarah memuncak.",
+        question: "Urutan tindakan yang dianjurkan Rasulullah SAW saat seseorang dilanda ghadab adalah...",
+        options: [
+          { key: "A", text: "Berteriak melampiaskan, meminum air es, lalu tidur tengkurap." },
+          { key: "B", text: "Membaca Ta'awudz, merubah posisi tubuh lebih rendah (duduk/berbaring), dan berwudu." },
+          { key: "C", text: "Melakukan salat sunah tahiyatul masjid, berpuasa esok harinya, dan membaca Al-Quran." },
+          { key: "D", text: "Pergi meninggalkan rumah, berwudu, dan mengurung diri." },
+          { key: "E", text: "Membaca istigfar 100 kali dengan suara keras sambil menatap lawan bicara." }
+        ],
+        correct: "B",
+        explanation: "Tuntunan Nabi saat marah: Membaca Ta'awudz (berlindung dari setan), jika berdiri maka duduk, jika duduk berbaring, lalu mengambil air wudu karena setan dari api dipadamkan dengan air."
+      },
+      {
+        id: 25,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Pengecualian Hukum Fikih)\nTidak semua membicarakan keburukan orang lain dihitung sebagai dosa ghibah. Ada kondisi khusus yang diperbolehkan.",
+        question: "Berikut ini adalah contoh 'Ghibah' yang DIPERBOLEHKAN secara syariat, KECUALI...",
+        options: [
+          { key: "A", text: "Melaporkan ciri-ciri fisik pencuri kepada polisi." },
+          { key: "B", text: "Menceritakan kebiasaan buruk suami kepada hakim agama untuk meminta cerai (khulu')." },
+          { key: "C", text: "Meminta fatwa kepada ustaz dengan menceritakan konflik keluarga secara anonim/tidak sebut nama." },
+          { key: "D", text: "Memperingatkan seorang teman agar tidak berbisnis dengan si Fulan yang terbukti sering menipu." },
+          { key: "E", text: "Menceritakan kekurangan mantan pacar kepada sahabat karib agar mendapat empati." }
+        ],
+        correct: "E",
+        explanation: "Ghibah dibolehkan untuk: pengadilan/hakim, meminta fatwa, memperingatkan orang dari bahaya/penipu, dan melaporkan kejahatan. Menceritakan mantan pacar murni dosa ghibah/namimah."
+      },
+      {
+        id: 26,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Q.S. Al-Hujurat/49: 12)\nAllah mengumpamakan pelaku ghibah bagaikan orang yang memakan daging saudaranya yang sudah mati.",
+        question: "Hikmah logis di balik perumpamaan metaforis 'memakan bangkai saudara' tersebut adalah...",
+        options: [
+          { key: "A", text: "Bangkai mengandung banyak penyakit yang merusak kesehatan fisik pelaku ghibah." },
+          { key: "B", text: "Orang yang dighibah (korban) tidak ada di tempat dan tidak bisa membela diri, ibarat mayat yang tak berdaya dicabik-cabik kehormatannya." },
+          { key: "C", text: "Ghibah sering terjadi di acara pemakaman atau saat mengingat masa lalu." },
+          { key: "D", text: "Pelaku ghibah akan dibangkitkan pada hari kiamat dalam wujud pemakan bangkai hewan." },
+          { key: "E", text: "Keduanya sama-sama perbuatan yang dilakukan di malam hari saat orang lain tidur." }
+        ],
+        correct: "B",
+        explanation: "Orang mati tidak bisa melawan/membela diri. Menggunjing orang yang tidak ada di tempat (tidak bisa klarifikasi) sama kejinya dengan memakan bangkai manusia tak berdaya."
+      },
+      {
+        id: 27,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Q.S. Ali-Imran/3: 134)\nOrang yang bertakwa (muttaqin) memiliki ciri khusus terkait dengan emosi amarah.",
+        question: "Ciri orang bertakwa menurut penggalan ayat 'wal-kaazhimiinal ghaizha wal 'aafiina 'anin naas' adalah...",
+        options: [
+          { key: "A", text: "Orang yang tidak pernah marah sama sekali seumur hidupnya." },
+          { key: "B", text: "Orang yang sanggup menahan amarah (walau dia mampu membalas) dan memaafkan kesalahan orang lain." },
+          { key: "C", text: "Orang yang marah hanya jika harta pribadinya dirampas." },
+          { key: "D", text: "Orang yang langsung membalas dendam dengan setimpal tanpa melebihi batas." },
+          { key: "E", text: "Orang yang meluapkan marahnya kepada benda mati agar tidak menyakiti manusia." }
+        ],
+        correct: "B",
+        explanation: "Al-Kazhiminal ghaizha (menahan amarah yang mendidih) dan wal 'aafina 'anin naas (memaafkan manusia). Islam tidak menuntut manusia tidak punya marah (mustahil), tapi dituntut 'menahannya'."
+      },
+      {
+        id: 28,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Kasus Sosial Media)\nSekelompok siswa membuat akun anonim (tanpa nama) di Instagram untuk mengunggah foto candid (diam-diam) temannya yang sedang tidur di kelas disertai caption ejekan fisik (body shaming).",
+        question: "Berdasarkan tinjauan fiqih muamalah, dosa yang dilakukan pengelola akun tersebut berlipat ganda karena menggabungkan...",
+        options: [
+          { key: "A", text: "Ghibah, Namimah (adu domba), dan Riba." },
+          { key: "B", text: "Tajassus (mencari-cari kesalahan), Ghibah, dan perbuatan dzalim secara publik." },
+          { key: "C", text: "Ghadab, Buhtan, dan Qazaf." },
+          { key: "D", text: "Takhayul, Bid'ah, dan Khurafat." },
+          { key: "E", text: "Sombong (Takabur), Riya, dan Ujub." }
+        ],
+        correct: "B",
+        explanation: "Memfoto diam-diam mencari aib = Tajassus (Q.S. Al-Hujurat:12). Mengunggah fisik dengan ejekan kelemahan = Ghibah publik (Dzalim)."
+      },
+      {
+        id: 29,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Kajian Psikologi Islam)\nMarah (ghadab) dibagi menjadi ghadab mahmudah (terpuji) dan mazmumah (tercela).",
+        question: "Manakah dari situasi berikut yang termasuk Ghadab Mahmudah (marah yang dibenarkan/terpuji)?",
+        options: [
+          { key: "A", text: "Marah karena diejek sepatu bututnya oleh teman sebangku." },
+          { key: "B", text: "Marah karena tidak diberi uang saku lebih oleh orang tua." },
+          { key: "C", text: "Marah dan tidak terima saat ada pihak yang menghina Nabi Muhammad SAW dan membakar Al-Quran." },
+          { key: "D", text: "Marah karena tim sepakbola favoritnya kalah telak di pertandingan final." },
+          { key: "E", text: "Marah kepada guru karena ditegur saat ketahuan tidur di dalam kelas." }
+        ],
+        correct: "C",
+        explanation: "Ghadab Mahmudah adalah marah demi membela kehormatan agama Allah (Hifz Ad-Din), bukan marah karena ego, hawa nafsu, atau urusan duniawi pribadi."
+      },
+      {
+        id: 30,
+        category: "Ghadab & Ghibah",
+        stimulus: "(Sumber: Fenomena Gosip di TV)\nAcara infotainment sering kali menayangkan investigasi rahasia kehidupan pribadi artis (penceraian, perselingkuhan).",
+        question: "Bagaimana hukum menonton acara tersebut bagi penonton di rumah menurut kacamata larangan ghibah?",
+        options: [
+          { key: "A", text: "Diperbolehkan (mubah) karena artis merupakan figur publik yang hidupnya milik masyarakat." },
+          { key: "B", text: "Termasuk dosa ghibah yang sama beratnya dengan penyiar, karena rida/menikmati kemaksiatan adalah maksiat." },
+          { key: "C", text: "Dihukumi sunnah untuk ditonton sebagai pelajaran hidup agar tidak ditiru." },
+          { key: "D", text: "Makruh, tidak berdosa selama penonton tidak ikut menyebarkannya kembali." },
+          { key: "E", text: "Hanya pembawa acara (host) yang menanggung dosa, penonton tidak menanggung apapun." }
+        ],
+        correct: "B",
+        explanation: "Mendengarkan dan menikmati ghibah (termasuk tayangan gosip) tanpa mengingkarinya membuat penonton ikut berdosa (syarik dalam maksiat)."
+      },
+
+      // WALISONGO (31 - 40)
+      {
+        id: 31,
+        category: "Walisongo",
+        stimulus: "(Sumber: Hafalan Walisongo GRE-AM-BO DRA-GI-KA KU-MU-GU)\nRumus akronim ini sering digunakan untuk menghafal urutan Wali.",
+        question: "Jika seorang siswa mengidentifikasi wali dengan urutan 'DRA' dan 'GI', siapakah nama asli kedua tokoh tersebut secara berurutan dan apa ciri dakwahnya?",
+        options: [
+          { key: "A", text: "Raden Said (wayang) dan Raden Paku (pesantren anak)." },
+          { key: "B", text: "Raden Qasim (suluk & sosial) dan Raden Paku (pesantren Giri Kedaton & permainan anak)." },
+          { key: "C", text: "Raden Rahmat (Moh Limo) dan Maulana Makdum Ibrahim (Gamelan)." },
+          { key: "D", text: "Syarifuddin (pemerintahan) dan Raden Ainul Yaqin (pertanian)." },
+          { key: "E", text: "Raden Umar Said (gunung) dan Ja'far Shadiq (toleransi)." }
+        ],
+        correct: "B",
+        explanation: "DRA = Sunan Drajat (Raden Qasim / Syarifuddin), ciri dakwah kepedulian sosial & suluk. GI = Sunan Giri (Raden Paku / Ainul Yaqin), ciri dakwah pesantren dan permainan jelangkungan."
+      },
+      {
+        id: 32,
+        category: "Walisongo",
+        stimulus: "(Sumber: Metode Dakwah Akulturasi)\nSunan Kalijaga dan Sunan Bonang memiliki keahlian memasukkan nilai Islam ke dalam seni budaya Jawa.",
+        question: "Perbandingan akurat antara metode spesifik Sunan Kalijaga dan Sunan Bonang adalah...",
+        options: [
+          { key: "A", text: "Kalijaga menciptakan tembang Tombo Ati, Bonang menciptakan karakter Punakawan." },
+          { key: "B", text: "Kalijaga berdakwah murni pakai bahasa Arab, Bonang memakai tembang Macapat." },
+          { key: "C", text: "Kalijaga menggunakan media wayang kulit, sedangkan Bonang berdakwah melalui modifikasi alat musik gamelan (bonang)." },
+          { key: "D", text: "Kalijaga fokus berdakwah sebagai Sultan/Raja, Bonang sebagai panglima perang." },
+          { key: "E", text: "Keduanya menolak segala bentuk budaya Hindu-Buddha yang dianggap syirik." }
+        ],
+        correct: "C",
+        explanation: "Kalijaga memodifikasi wayang kulit (Hindu jadi Islami). Bonang menciptakan alat tabuh gamelan (bonang) bumbu tasawuf."
+      },
+      {
+        id: 33,
+        category: "Walisongo",
+        stimulus: "(Sumber: Kepemimpinan Walisongo)\nTidak semua wali hanya menjadi ulama di pesantren. Ada yang secara resmi memegang tampuk kekuasaan.",
+        question: "Satu-satunya Walisongo yang menjabat sebagai kepala negara (Sultan) di wilayah barat Pulau Jawa adalah...",
+        options: [
+          { key: "A", text: "Sunan Kudus (Ja'far Shadiq)" },
+          { key: "B", text: "Sunan Gresik (Maulana Malik Ibrahim)" },
+          { key: "C", text: "Sunan Ampel (Raden Rahmat)" },
+          { key: "D", text: "Sunan Gunung Jati (Syarif Hidayatullah)" },
+          { key: "E", text: "Sunan Muria (Raden Umar Said)" }
+        ],
+        correct: "D",
+        explanation: "Sunan Gunung Jati (Syarif Hidayatullah) menjadi penguasa Kesultanan Cirebon dan Banten. Beliau sultan sekaligus wali."
+      },
+      {
+        id: 34,
+        category: "Walisongo",
+        stimulus: "(Sumber: Ajaran Moh Limo)\nAjaran 'Moh Limo' (Tidak mau lima hal: main, ngombe, maling, madat, madon) sangat revolusioner merubah moral masyarakat.",
+        question: "Siapakah nama wali yang mencetuskan filosofi dakwah 'Moh Limo' tersebut?",
+        options: [
+          { key: "A", text: "Sunan Ampel (Raden Rahmat)" },
+          { key: "B", text: "Sunan Bonang (Maulana Makdum Ibrahim)" },
+          { key: "C", text: "Sunan Giri (Raden Paku)" },
+          { key: "D", text: "Sunan Kudus (Ja'far Shadiq)" },
+          { key: "E", text: "Sunan Kalijaga (Raden Said)" }
+        ],
+        correct: "A",
+        explanation: "Ajaran Moh Limo merupakan cetusan brilian dari Sunan Ampel (Raden Rahmat) untuk memperbaiki moralitas Majapahit yang saat itu sedang hancur karena judi, mabuk, pencurian, narkotika, dan zina."
+      },
+      {
+        id: 35,
+        category: "Walisongo",
+        stimulus: "(Sumber: Sejarah Masuknya Walisongo)\nBerdasarkan urutan sejarah penyebaran Islam, wali tertua yang menjadi pelopor dakwah di tanah Jawa adalah pendatang dari Kashan, Persia.",
+        question: "Wali yang dijuluki sebagai 'Bapak Walisongo' dan mendirikan masjid pertama di desa Pesucinan, Jawa Timur adalah...",
+        options: [
+          { key: "A", text: "Sunan Ampel" },
+          { key: "B", text: "Sunan Gunung Jati" },
+          { key: "C", text: "Sunan Gresik (Maulana Malik Ibrahim)" },
+          { key: "D", text: "Sunan Drajat" },
+          { key: "E", text: "Sunan Muria" }
+        ],
+        correct: "C",
+        explanation: "Maulana Malik Ibrahim (Sunan Gresik) merupakan wali tertua/pertama dari sembilan wali yang memulai dakwah dengan pendekatan sistem irigasi pertanian & medis."
+      },
+      {
+        id: 36,
+        category: "Walisongo",
+        stimulus: "(Sumber: Filosofi Kesenian Wayang)\nDalam pementasan wayang, diselipkan senjata pusaka yang tak tertandingi bernama 'Jimat Kalimosodo'.",
+        question: "Dalam perspektif dakwah Sunan Kalijaga, makna terselubung dari 'Jimat Kalimosodo' adalah...",
+        options: [
+          { key: "A", text: "Lima dasar Pancasila yang merekatkan bangsa Nusantara." },
+          { key: "B", text: "Dua Kalimat Syahadat (Kalimah Syahadatain) sebagai kunci masuk surga." },
+          { key: "C", text: "Keris pusaka kerajaan Majapahit yang terbuat dari emas." },
+          { key: "D", text: "Al-Kulliyat Al-Khamsah (Lima prinsip dasar Islam)." },
+          { key: "E", text: "Kewajiban menjalankan Salat Lima Waktu." }
+        ],
+        correct: "B",
+        explanation: "Kalimosodo adalah pelesetan dialek Jawa dari 'Kalimat Syahadat'. Sunan Kalijaga mengajarkan bahwa pusaka terhebat di dunia adalah iman/syahadat."
+      },
+      {
+        id: 37,
+        category: "Walisongo",
+        stimulus: "(Sumber: Pendekatan Sosiologis)\nSalah satu wali sengaja memilih wilayah dakwah yang jauh dari pusat keramaian kota, melainkan di pelosok pegunungan.",
+        question: "Nama asli wali tersebut beserta alasan sosiologis beliau berdakwah di pelosok (Gunung Muria) adalah...",
+        options: [
+          { key: "A", text: "Raden Qasim; karena diusir dari kerajaan Demak." },
+          { key: "B", text: "Raden Umar Said; untuk merangkul kaum marjinal (petani, pedagang kecil, nelayan) yang belum tersentuh dakwah." },
+          { key: "C", text: "Raden Paku; karena membangun keraton tandingan di atas gunung." },
+          { key: "D", text: "Ja'far Shadiq; untuk mencari ketenangan batin murni (khalwat)." },
+          { key: "E", text: "Syarif Hidayatullah; mempersiapkan jalur militer melawan Portugis." }
+        ],
+        correct: "B",
+        explanation: "Raden Umar Said (Sunan Muria) memiliki metode dakwah 'Tapa Ngeli' yaitu menghanyutkan diri di masyarakat bawah (pelosok) yang belum terjangkau dakwah elite keraton."
+      },
+      {
+        id: 38,
+        category: "Walisongo",
+        stimulus: "(Sumber: Toleransi Antarumat Beragama)\nDi sebuah kota di Jawa Tengah, arsitektur masjidnya menyerupai candi Hindu, dan penduduk muslimnya zaman dahulu dilarang menyembelih sapi.",
+        question: "Tokoh Walisongo yang menerapkan strategi empati dakwah ini adalah...",
+        options: [
+          { key: "A", text: "Sunan Kalijaga" },
+          { key: "B", text: "Sunan Kudus (Ja'far Shadiq)" },
+          { key: "C", text: "Sunan Bonang" },
+          { key: "D", text: "Sunan Ampel" },
+          { key: "E", text: "Sunan Drajat" }
+        ],
+        correct: "B",
+        explanation: "Sunan Kudus (Ja'far Shadiq) membangun Menara Kudus (mirip pura) dan melarang menyembelih sapi agar masyarakat Hindu bersimpati pada Islam, bukan karena menganggap sapi itu suci."
+      },
+      {
+        id: 39,
+        category: "Walisongo",
+        stimulus: "(Sumber: Identifikasi Tokoh)\nPerhatikan ciri-ciri berikut: (1) Nama aslinya Raden Said, (2) Masa mudanya pernah menjadi perampok budiman (Lokajaya), (3) Gurunya adalah Sunan Bonang.",
+        question: "Berdasarkan ciri-ciri di atas, tokoh Walisongo yang dimaksud menggunakan metode dakwah utama berupa...",
+        options: [
+          { key: "A", text: "Seni Gamelan dan pendidikan pesantren." },
+          { key: "B", text: "Wayang kulit, tembang Ilir-ilir, dan arsitektur." },
+          { key: "C", text: "Jalur pernikahan dengan putri raja." },
+          { key: "D", text: "Pembagian sembako secara gratis." },
+          { key: "E", text: "Pelarangan budaya lokal secara agresif." }
+        ],
+        correct: "B",
+        explanation: "Raden Said / Lokajaya = Sunan Kalijaga. Metode utamanya adalah akulturasi budaya seperti wayang kulit, pakaian adat (surjan), dan tembang Lir-ilir."
+      },
+      {
+        id: 40,
+        category: "Walisongo",
+        stimulus: "(Sumber: Analisis Dampak Dakwah)\nKeberhasilan Walisongo mengislamkan Nusantara tanpa pertumpahan darah menjadi fenomena sejarah yang luar biasa.",
+        question: "Faktor utama (kunci) kesuksesan dakwah kultural Walisongo dibandingkan penyebaran Islam melalui jalur peperangan di Timur Tengah adalah...",
+        options: [
+          { key: "A", text: "Walisongo membawa pasukan militer yang lebih kuat secara rahasia dari Turki Utsmani." },
+          { key: "B", text: "Masyarakat Jawa saat itu tidak memiliki agama sama sekali, sehingga mudah diisi." },
+          { key: "C", text: "Walisongo menghapus seluruh syariat salat dan puasa agar masyarakat tidak merasa berat." },
+          { key: "D", text: "Walisongo melakukan asimilasi dengan ajaran Hindu sehingga Islam kehilangan keasliannya." },
+          { key: "E", text: "Walisongo menggunakan pendekatan akulturasi budaya, menghargai tradisi lokal, dan memasukkan esensi tauhid tanpa merusak cangkang budayanya." }
+        ],
+        correct: "E",
+        explanation: "Walisongo sukses karena tidak memaksakan dogma secara kasar, melainkan lewat jalur damai, akulturasi (percampuran budaya tanpa hilangkan unsur Islam), seni, dan pendidikan."
+      }
+    ];
+
+    // --- DATA SOAL URAIAN PAI (5 SOAL) ---
+    const essaysData = [
+      {
+        id: 1,
+        category: "Al-Kulliyat Al-Khamsah (Analisis Kasus Pinjol)",
+        question: "Dalam era digital, marak pinjaman online (pinjol) ilegal yang menetapkan bunga sangat tinggi (riba) dan melakukan teror psikologis kepada nasabahnya saat menagih utang.\n\nAnalisislah bagaimana praktik pinjol ilegal tersebut melanggar Al-Kulliyat Al-Khamsah! Sebutkan minimal tiga prinsip yang dilanggar beserta argumentasi logisnya.",
+        answerHTML: "<p><strong>1. Melanggar Hifz Al-Mal (Menjaga Harta):</strong> Memungut bunga berlipat ganda (riba) adalah bentuk pemerasan dan merampas harta orang lain secara batil, dilarang di Q.S. Al-Baqarah: 275.<br/><br/><strong>2. Melanggar Hifz An-Nafs (Menjaga Jiwa):</strong> Teror, ancaman, dan intimidasi debt collector merusak kesehatan mental, memicu depresi parah, bahkan dalam beberapa kasus berujung bunuh diri (hilangnya nyawa).<br/><br/><strong>3. Melanggar Hifz Al-‘Aql (Menjaga Akal) & Hifz Ad-Din (Menjaga Agama):</strong> Tekanan stres merusak nalar logis (Akal). Putus asa yang berkepanjangan dapat merusak tauhid dan rasa percaya pada pertolongan Allah (Agama).</p>"
+      },
+      {
+        id: 2,
+        category: "Larangan Zina (Saddudz-Dzarai')",
+        question: "Banyak pemuda beranggapan bahwa berpacaran di era modern adalah wajar selama tidak melakukan hubungan suami istri, dengan alasan 'bisa mengendalikan diri'.\n\nBagaimana Anda mematahkan argumen tersebut menggunakan pendekatan dalil Q.S. Al-Isra’/17: 32 dan konsep Saddudz-Dzarai' dalam ilmu fikih?",
+        answerHTML: "<ul class='list-disc pl-5 space-y-2'><li><strong>Analisis Dalil:</strong> Q.S. Al-Isra: 32 redaksinya <em>\"walaa taqrabuz-zina\"</em> (jangan mendekati), bukan \"jangan berzina\". Pacaran (khalwat, sentuhan, pandangan) adalah bentuk aktivitas 'mendekati' tersebut.</li><li><strong>Konsep Saddudz-Dzarai':</strong> Artinya mencegah jalan kerusakan. Hukum Islam menetapkan jika suatu sarana/jalan (pacaran) secara statistik dominan mengantarkan pada keharaman (zina), maka sarana itu diharamkan. Merasa 'bisa mengendalikan diri' adalah tipu daya hawa nafsu.</li><li><strong>Dampak:</strong> Merusak fokus ibadah (Hifz Ad-Din) dan rentan depresi bila berujung putus cinta (Hifz Al-'Aql).</li></ul>"
+      },
+      {
+        id: 3,
+        category: "Walisongo (Metode Dakwah Kudus)",
+        question: "Sunan Kudus terkenal melarang pengikutnya menyembelih sapi (hewan suci umat Hindu) sebagai bentuk penghormatan.\n\nApakah sikap Sunan Kudus tersebut berarti beliau mencampuradukkan ajaran Islam dengan Hindu (sinkretisme)? Jelaskan metode dakwah apa yang sedang diterapkan dan relevansinya dengan pelajar di sekolah yang majemuk!",
+        answerHTML: "<p><strong>1. Bantahan Sinkretisme:</strong> Tindakan itu BUKAN sinkretisme (mencampur akidah ibadah). Dalam Islam, menyembelih sapi hukumnya <em>Mubah</em> (boleh), bukan Wajib. Meninggalkan perkara mubah demi kemaslahatan dakwah sangat dibenarkan syariat.<br/><br/><strong>2. Metode Dakwah:</strong> Ini adalah strategi Empati Sosial / Pendekatan Kultural. Tujuannya merebut simpati masyarakat Hindu agar tidak resisten (menolak) terhadap pendatang Muslim, lalu perlahan diajak mengenal tauhid.<br/><br/><strong>3. Relevansi:</strong> Pelajar harus mempraktikkan toleransi dalam urusan sosial (muamalah) dengan teman beda agama, menghargai perasaan mereka tanpa ikut-ikutan melakukan ritual peribadatan agama lain (toleransi batas aqidah).</p>"
+      },
+      {
+        id: 4,
+        category: "Walisongo (Analisis Tokoh)",
+        question: "Terdapat rumus cepat hafalan Walisongo: GRE-AM-BO DRA-GI-KA KU-MU-GU.\n\nUraikan nama asli dan peran/metode dakwah khusus dari wali dengan sandi 'BO', 'KA', dan 'MU' pada abad ke-15 hingga ke-16!",
+        answerHTML: "<p><strong>BO (Sunan Bonang / Maulana Makdum Ibrahim):</strong> Berdakwah melalui kesenian, menciptakan modifikasi alat musik gamelan jenis bonang, dan menyisipkan ajaran tasawuf lewat tembang seperti 'Tombo Ati'.<br/><br/><strong>KA (Sunan Kalijaga / Raden Said):</strong> Memanfaatkan seni pewayangan dengan memasukkan lakon Islami (Jimat Kalimosodo, Punakawan), seni ukir, pakaian surjan, dan pendekatan budaya yang luwes.<br/><br/><strong>MU (Sunan Muria / Raden Umar Said):</strong> Memilih metode 'Tapa Ngeli' berdakwah di pelosok/lereng Gunung Muria yang jauh dari pusat keraton. Fokus mengedukasi kaum buruh, petani, dan rakyat kecil lewat kursus keterampilan.</p>"
+      },
+      {
+        id: 5,
+        category: "Ghadab & Ghibah (Analisis Komprehensif)",
+        question: "Kasus: Rina marah besar (ghadab) melihat teman sebangkunya, Siti, mendapat nilai ujian sempurna. Rina menulis status di grup WhatsApp kelas yang menyindir bahwa Siti nilainya bagus pasti karena hasil menyontek dan mencari muka ke guru, padahal Rina tidak punya bukti apapun.\n\nAnalisislah urutan 3 penyakit hati yang menjangkiti Rina dalam kasus ini, dan sebutkan langkah-langkah Rina bertaubat menurut syariat!",
+        answerHTML: "<p><strong>Identifikasi Penyakit Hati berurutan:</strong><br/>1. <em>Hasad (Dengki):</em> Rina benci/tidak suka melihat nikmat nilai bagus yang diraih Siti.<br/>2. <em>Ghadab (Amarah Tercela):</em> Rasa hasad itu memuncak tak terkendali menjadi emosi kemarahan.<br/>3. <em>Buhtan (Fitnah):</em> Menggunjing di medsos (Ghibah publik) ditambah tuduhan tanpa bukti (Fitnah/Buhtan) bahwa Siti curang.<br/><br/><strong>Langkah Taubatan Nasuha:</strong><br/>1. <em>Habluminallah:</em> Istigfar, menyesal menangis memohon ampun pada Allah.<br/>2. <em>Habluminannas:</em> Datang menemui Siti secara langsung untuk meminta maaf dan meminta kehalalan dari tuduhan tersebut.<br/>3. <em>Klarifikasi:</em> Wajib menuliskan klarifikasi pemulihan nama baik Siti di grup WhatsApp tersebut.</p>"
+      }
+    ];
+
+    // --- STATE VARIABLES ---
+    let currentQIndex = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let isAnswered = false;
+    let showEssayAnswer = false;
+
+    // --- DOM ELEMENTS ---
+    const screens = {
+      start: document.getElementById('screen-start'),
+      quiz: document.getElementById('screen-quiz'),
+      result: document.getElementById('screen-result'),
+      essay: document.getElementById('screen-essay')
+    };
+
+    // Quiz Elements
+    const elCategory = document.getElementById('quiz-category');
+    const elProgressText = document.getElementById('quiz-progress-text');
+    const elProgressBar = document.getElementById('quiz-progress-bar');
+    
+    const elStimulusContainer = document.getElementById('quiz-stimulus-container');
+    const elStimulus = document.getElementById('quiz-stimulus');
+    
+    const elQuestion = document.getElementById('quiz-question');
+    const elOptions = document.getElementById('quiz-options');
+    const elFeedbackContainer = document.getElementById('quiz-feedback-container');
+    const elFeedbackBox = document.getElementById('quiz-feedback-box');
+    const elFeedbackIcon = document.getElementById('quiz-feedback-icon');
+    const elFeedbackTitle = document.getElementById('quiz-feedback-title');
+    const elFeedbackText = document.getElementById('quiz-feedback-text');
+    const elNextBtn = document.getElementById('quiz-next-btn');
+
+    // Result Elements
+    const elResultScore = document.getElementById('result-score');
+    const elResultCorrect = document.getElementById('result-correct');
+    const elResultTotal = document.getElementById('result-total');
+    const elResultMessage = document.getElementById('result-message');
+    const elResultCircle = document.getElementById('result-circle');
+
+    // Essay Elements
+    const elEssayContainer = document.getElementById('essay-container');
+    const elEssayToggleBtn = document.getElementById('essay-toggle-btn');
+
+    // --- FUNCTIONS ---
+    function showScreen(screenName) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[screenName].classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      selectedAnswer = null;
+      isAnswered = false;
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questionsData[currentQIndex];
+      const progressPercent = ((currentQIndex + 1) / questionsData.length) * 100;
+
+      elCategory.textContent = q.category;
+      elProgressText.textContent = `Soal ${currentQIndex + 1} / ${questionsData.length}`;
+      elProgressBar.style.width = `${progressPercent}%`;
+      
+      // Hide stimulus box if not available
+      if (q.stimulus && q.stimulus.trim() !== '') {
+        elStimulusContainer.classList.remove('hidden');
+        elStimulus.textContent = q.stimulus;
+      } else {
+        elStimulusContainer.classList.add('hidden');
+      }
+      
+      elQuestion.textContent = q.question;
+      
+      elNextBtn.innerHTML = currentQIndex === questionsData.length - 1 
+        ? `Selesaikan Pilihan Ganda <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`
+        : `Soal Berikutnya <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+
+      renderOptions();
+      elFeedbackContainer.classList.add('hidden');
+    }
+
+    function renderOptions() {
+      const q = questionsData[currentQIndex];
+      elOptions.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        
+        let btnClass = "w-full text-left p-4 rounded-xl border border-slate-600 bg-slate-700/40 hover:bg-teal-600/20 transition duration-200 flex items-start gap-4";
+        let letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-slate-600 text-white flex items-center justify-center font-bold text-sm";
+        
+        if (!isAnswered) {
+          btn.style.cursor = "pointer";
+          btn.onclick = () => selectOption(opt.key);
+        } else {
+          btn.disabled = true;
+          btnClass = "w-full text-left p-4 rounded-xl border flex items-start gap-4 opacity-60";
+          
+          if (opt.key === q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm";
+          } else if (opt.key === selectedAnswer && selectedAnswer !== q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-rose-500 bg-rose-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm";
+          }
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${letterClass}">${opt.key}</span>
+          <span class="pt-1 text-slate-200">${opt.text}</span>
+        `;
+        elOptions.appendChild(btn);
+      });
+    }
+
+    function selectOption(key) {
+      if (isAnswered) return;
+      isAnswered = true;
+      selectedAnswer = key;
+
+      const q = questionsData[currentQIndex];
+      const isCorrect = (key === q.correct);
+
+      if (isCorrect) score++;
+
+      renderOptions(); // Re-render to show colors
+      showFeedback(isCorrect, q.explanation);
+    }
+
+    function showFeedback(isCorrect, explanation) {
+      elFeedbackContainer.classList.remove('hidden');
+      
+      if (isCorrect) {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-emerald-900/30 border-emerald-500/50 text-emerald-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Masya Allah, Jawaban Kamu Tepat!";
+      } else {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-rose-900/30 border-rose-500/50 text-rose-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Astagfirullah, Jawaban Kamu Kurang Tepat";
+      }
+
+      elFeedbackText.innerHTML = `<strong class="font-semibold">Pembahasan:</strong> ${explanation}`;
+    }
+
+    function handleNextQuestion() {
+      if (currentQIndex < questionsData.length - 1) {
+        currentQIndex++;
+        selectedAnswer = null;
+        isAnswered = false;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function showResultScreen() {
+      const total = questionsData.length;
+      const finalScore = Math.round((score / total) * 100);
+      
+      elResultScore.textContent = finalScore;
+      elResultCorrect.textContent = score;
+      elResultTotal.textContent = total;
+      
+      elResultCircle.setAttribute('stroke-dasharray', `${finalScore}, 100`);
+
+      if (finalScore >= 85) {
+        elResultMessage.textContent = "Alhamdulillah luar biasa! Pemahaman fikih dan sejarah agamamu sangat mantap (Mumtaz).";
+      } else if (finalScore >= 65) {
+        elResultMessage.textContent = "Kerja bagus! Perlu murojaah sedikit lagi untuk menyempurnakan pemahamanmu (Jayyid).";
+      } else {
+        elResultMessage.textContent = "Terus semangat belajar agama! Yuk ulangi lagi materi ini dengan seksama (Ma'an Najah).";
+      }
+
+      showScreen('result');
+    }
+
+    function goToEssay() {
+      showEssayAnswer = false;
+      renderEssays();
+      showScreen('essay');
+    }
+
+    function renderEssays() {
+      elEssayToggleBtn.textContent = showEssayAnswer ? 'Sembunyikan Kunci Jawaban' : 'Lihat Kunci Jawaban';
+      elEssayContainer.innerHTML = '';
+
+      essaysData.forEach((essay, index) => {
+        const div = document.createElement('div');
+        div.className = "bg-slate-800 border border-slate-700 rounded-xl p-6 md:p-8 shadow-md";
+        
+        let answerBlock = '';
+        if (showEssayAnswer) {
+          answerBlock = `
+            <div class="mt-6 p-5 bg-teal-900/20 border border-teal-500/30 rounded-lg animate-fade-in-up">
+              <h4 class="font-bold text-teal-300 mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Referensi Jawaban Ideal:
+              </h4>
+              <div class="text-slate-300 text-sm md:text-base space-y-2">
+                ${essay.answerHTML}
+              </div>
+            </div>
+          `;
+        }
+
+        div.innerHTML = `
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-teal-300">
+              ${index + 1}
+            </div>
+            <div class="w-full">
+              <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-2 block">${essay.category}</span>
+              <p class="text-lg leading-relaxed text-slate-100 whitespace-pre-wrap">${essay.question}</p>
+              
+              <div class="mt-4">
+                <textarea class="w-full bg-slate-900 border border-slate-600 rounded-lg p-4 text-slate-200 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 placeholder-slate-500 min-h-[120px]" placeholder="Ketik draf jawabanmu di sini untuk latihan berargumentasi..."></textarea>
+              </div>
+              
+              ${answerBlock}
+            </div>
+          </div>
+        `;
+        
+        elEssayContainer.appendChild(div);
+      });
+    }
+
+    function toggleEssayAnswers() {
+      showEssayAnswer = !showEssayAnswer;
+      renderEssays();
+    }
+
+    function goHome() {
+      showScreen('start');
+    }
+  </script>
+</body>
+</html>
